@@ -9,8 +9,7 @@ const termLines = [
   'Ing. Informática · UPV · Especialidad Software',
   'Ingeniero de Software Júnior en Visual Limes →',
   '  Java + Spring Boot + Vaadin sobre código real',
-  'Cofundador de Red Tape Studios →',
-  '  videojuegos con Godot y GDScript',
+  'Por hobby: Red Tape Studios, videojuegos con Godot.',
   '',
   'Escribo código, cometo errores y los arreglo.',
   'A veces en ese orden.',
@@ -98,12 +97,46 @@ if (termInput) {
         const args = parts.slice(1);
 
         if (cmd === 'help') {
-          output = 'Comandos disponibles: help, whoami, clear, date, sudo, ls, cd, cat, github, curl, theme';
+          output = 'Comandos: help, whoami, neofetch, clear, date, sudo, ls, cd, cat, github, curl, theme, coffee, hack, matrix, megu, party, juegos, debug<br><span style="color:var(--dim)">Y alguno más escondido... prueba cosas peligrosas.</span>';
         } else if (cmd === 'whoami') {
           output = 'invitado (no tienes suficientes permisos)';
+        } else if (cmd === 'neofetch') {
+          output = [
+            '<span class="green">santi</span>@<span class="green">valencia</span>',
+            '------------------',
+            '<span class="green">Rol</span>      Ingeniero de Software Júnior',
+            '<span class="green">Empresa</span>  Visual Limes (sanidad)',
+            '<span class="green">Stack</span>    Java · Spring Boot · Vaadin',
+            '<span class="green">Hobby</span>    Videojuegos · Godot · GDScript',
+            '<span class="green">Mascota</span> Yui (buen chico)',
+            '<span class="green">Café</span>     ' + coffees + ' tazas esta sesión',
+          ].join('<br>');
+        } else if (cmd === 'coffee') {
+          coffees++;
+          output = '☕ taza #' + coffees + (coffees >= 5 ? ' — esto ya es preocupante.' : ' — código +' + (coffees * 10) + '%');
+        } else if (cmd === 'matrix') {
+          output = 'Despierta, Neo...';
+          setTimeout(startMatrix, 500);
+        } else if (cmd === 'megu') {
+          output = 'miau 🐱';
+          document.getElementById('catEgg')?.click();
+        } else if (cmd === 'party') {
+          document.body.classList.toggle('party');
+          output = document.body.classList.contains('party') ? '🎉 modo fiesta ON (otra vez para quitarlo)' : 'modo fiesta OFF';
+        } else if (cmd === 'debug') {
+          toggleDebug();
+          output = 'modo debug: ' + (document.body.classList.contains('debug') ? 'ON' : 'OFF');
+        } else if (cmd === 'juegos' || cmd === 'hobby') {
+          output = 'Hobby: Red Tape Studios (con Andrés) → Sale a Devolver, beta.<br><a href="https://redtapestudio.dev" target="_blank" rel="noopener" style="color:var(--cyan)">redtapestudio.dev</a>';
+        } else if (cmd === 'hack') {
+          output = '<span id="hackBar">[..........] 0%</span>';
+          runHack();
+        } else if (cmd === 'rm' && /-rf?\s*\/?\*?$/.test(args.join(' ').replace(/\s+/g, ' ')) || (cmd === 'sudo' && args[0] === 'rm')) {
+          output = 'rm: eliminando /... ¿seguro? Ya es tarde.';
+          setTimeout(crashSystem, 600);
         } else if (cmd === 'date') {
           output = new Date().toString();
-        } else if (cmd === 'sudo') {
+        } else if (cmd === 'sudo' && args[0] !== 'rm') {
           output = 'sudo: permission denied (y si tuvieras permisos, ¿qué ibas a hacer?)';
         } else if (cmd === 'clear') {
           cmdHistory.innerHTML = '';
@@ -257,6 +290,9 @@ document.querySelectorAll('.window').forEach(win => {
     dotR.addEventListener('click', (e) => {
       e.stopPropagation();
       win.style.display = 'none'; // cerrar
+      closedWindows++;
+      if (closedWindows === 1) toast('Has cerrado una ventana. Sigue y mira qué pasa 👀');
+      if (closedWindows >= 4) kernelPanic();
     });
   }
   if (dotY && body) {
@@ -389,3 +425,74 @@ const spyObserver = new IntersectionObserver(entries => {
 }, { rootMargin: '-40% 0px -50% 0px' });
 
 sections.forEach(sec => spyObserver.observe(sec));
+
+
+// ===== EASTER EGGS EXTRA =====
+let coffees = 0;
+let closedWindows = 0;
+
+function toast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.className = 'toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function toggleDebug() {
+  document.body.classList.toggle('debug');
+  toast(document.body.classList.contains('debug') ? 'debug ON — mira cómo está montado' : 'debug OFF');
+}
+
+// Logo ×5 -> modo debug
+let logoClicks = 0;
+document.querySelector('.nav-logo')?.addEventListener('click', () => {
+  logoClicks++;
+  clearTimeout(window._logoT);
+  window._logoT = setTimeout(() => { logoClicks = 0; }, 1500);
+  if (logoClicks === 5) { logoClicks = 0; toggleDebug(); }
+});
+
+// Barra de "hackeo" falsa
+function runHack() {
+  let p = 0;
+  const steps = ['accediendo al mainframe', 'saltando el firewall', 'descargando cafeína', 'acceso concedido'];
+  const iv = setInterval(() => {
+    p += 10;
+    const el = document.getElementById('hackBar');
+    if (!el) return clearInterval(iv);
+    el.textContent = '[' + '#'.repeat(p / 10) + '.'.repeat(10 - p / 10) + '] ' + p + '% ' + steps[Math.min(3, Math.floor(p / 30))];
+    if (p >= 100) clearInterval(iv);
+  }, 220);
+}
+
+// rm -rf /: las ventanas se caen y llega el kernel panic
+function crashSystem() {
+  document.querySelectorAll('.window').forEach((w, i) => {
+    setTimeout(() => w.classList.add('falling'), i * 120);
+  });
+  setTimeout(kernelPanic, 1600);
+}
+
+function kernelPanic() {
+  if (document.getElementById('panic')) return;
+  const p = document.createElement('div');
+  p.id = 'panic';
+  p.className = 'panic';
+  p.innerHTML = '<pre>KERNEL PANIC — not syncing: portfolio destroyed by user\n' +
+    'Call Trace:\n  rm -rf /  (o cerraste demasiadas ventanas)\n  windows.close() x4\n\n' +
+    'No pasa nada: era un portfolio, no producción.\n(En Visual Limes esto no se hace.)</pre>' +
+    '<button type="button">reiniciar</button>';
+  p.querySelector('button').addEventListener('click', () => location.reload());
+  document.body.appendChild(p);
+}
+
+// Mensaje para quien abre la consola
+console.log('%c¿Mirando el código? Me gusta.', 'color:#00ff00;font-family:monospace;font-size:16px');
+console.log('%cSi buscas ingeniero junior (Java/Spring) o quieres hablar de juegos: hablamos. Pista: prueba "rm -rf /" en la terminal 😈', 'color:#87CEEB;font-family:monospace');
