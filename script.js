@@ -6,9 +6,11 @@
 const termLines = [
   'Hola, soy Santiago Fuentes.',
   'Programo desde Valencia.',
-  '4º Ing. Informática · UPV · Especialidad Software',
-  'Actualmente Ingeniero de Software en Visual Limes →',
+  'Ing. Informática · UPV · Especialidad Software',
+  'Ingeniero de Software Júnior en Visual Limes →',
   '  Java + Spring Boot + Vaadin sobre código real',
+  'Cofundador de Red Tape Studios →',
+  '  videojuegos con Godot y GDScript',
   '',
   'Escribo código, cometo errores y los arreglo.',
   'A veces en ese orden.',
@@ -102,7 +104,7 @@ if (termInput) {
         } else if (cmd === 'date') {
           output = new Date().toString();
         } else if (cmd === 'sudo') {
-          output = 'sudo: permision denied (y si tuvieras permisos, ¿qué ibas a hacer?)';
+          output = 'sudo: permission denied (y si tuvieras permisos, ¿qué ibas a hacer?)';
         } else if (cmd === 'clear') {
           cmdHistory.innerHTML = '';
           return;
