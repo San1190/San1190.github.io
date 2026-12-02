@@ -895,3 +895,32 @@ body.party .window { animation: partyHue 2s linear infinite; }
 body.party .dot-r, body.party .dot-y, body.party .dot-g { animation: partyBounce .6s ease-in-out infinite alternate; }
 @keyframes partyHue { to { filter: hue-rotate(360deg); } }
 @keyframes partyBounce { to { transform: translateY(-3px) scale(1.25); } }
+
+/* ===== PÁGINA JUEGOS ===== */
+.back-link { margin-bottom: 1.2rem; font-family: var(--font-mono); font-size: 0.8rem; }
+.back-link a { color: var(--muted); transition: color .2s; }
+.back-link a:hover { color: var(--green); }
+.game-cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; }
+.shots-label { margin: 1.6rem 0 0.8rem; font-size: 0.72rem; color: var(--dim); letter-spacing: .08em; }
+.shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.shots img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface2); }
+.team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.team-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.4rem; }
+.team-card h3 { font-size: 1.05rem; }
+.team-card p { font-size: 0.85rem; margin: 0.2rem 0 0.8rem; }
+.game-note { margin-top: 1.4rem; font-size: 0.8rem; color: var(--muted); }
+.game-note a { color: var(--cyan); }
+@media (max-width: 768px) { .shots, .team-grid { grid-template-columns: 1fr; } }
+
+/* ===== VOLVER ARRIBA ===== */
+.to-top {
+  position: fixed; right: 18px; bottom: 18px; z-index: 900;
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--surface2); color: var(--green); font-family: var(--font-mono); cursor: pointer;
+  opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .25s, transform .25s, border-color .2s;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { border-color: var(--green); }
+
+.yui-run { position: fixed; bottom: 14px; left: -80px; font-size: 3rem; z-index: 9500; pointer-events: none; animation: yuiRun 4s linear forwards; }
+@keyframes yuiRun { to { transform: translateX(calc(100vw + 160px)); } }

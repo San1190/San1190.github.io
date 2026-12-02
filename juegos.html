@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juegos — Red Tape Studios · Santi</title>
+  <meta name="description" content="Red Tape Studios, estudio indie de videojuegos de Valencia. Sale a Devolver: simulador satírico de gestoría y Hacienda, hecho con Godot.">
+  <meta name="theme-color" content="#111111">
+  <link rel="canonical" href="https://san1190.github.io/juegos.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Juegos — Red Tape Studios">
+  <meta property="og:description" content="Sale a Devolver: simulador satírico de gestoría y Hacienda. Demo gratis en itch.io.">
+  <meta property="og:url" content="https://san1190.github.io/juegos.html">
+  <meta property="og:image" content="https://redtapestudio.dev/sale-a-devolver/img/logo.webp">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="imagenes/megu.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><span class="green">~/</span>santi</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#sobre-mi"><span class="green">01.</span> sobre_mi</a></li>
+        <li><a href="index.html#experiencia"><span class="green">02.</span> experiencia</a></li>
+        <li><a href="index.html#skills"><span class="green">03.</span> skills</a></li>
+        <li><a href="index.html#proyectos"><span class="green">04.</span> proyectos</a></li>
+        <li><a href="juegos.html" class="active"><span class="green">05.</span> juegos</a></li>
+        <li><a href="index.html#contacto" class="nav-cta">contacto<span class="blink-cursor">_</span></a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ===== ESTUDIO ===== -->
+    <section id="estudio" class="section" style="padding-top:7rem;">
+      <div class="container">
+        <p class="back-link"><a href="index.html"><i class="fas fa-arrow-left"></i> volver al portfolio</a></p>
+        <div class="window fade-in" id="winG0">
+          <div class="win-bar" id="dragG0">
+            <div class="win-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+            <span class="win-title-text">hobby/red_tape_studios.md</span>
+          </div>
+          <div class="win-body padded">
+            <h2 class="sec-title"><span class="green">#</span> Red Tape Studios</h2>
+            <div class="about-text">
+              <p>
+                Estudio indie de videojuegos en Valencia, fundado por <span class="blue-text">Andres Sancenon</span> y por mí.
+                Hacemos simulaciones satíricas y sistémicas sobre lo absurdo de la burocracia:
+                <span class="green">lo mundano, convertido en extraordinario</span>.
+              </p>
+              <p>
+                Es mi hobby: lo hago fuera del trabajo (de día soy ingeniero de software en Visual Limes). Nos gusta que el juego
+                salga de sistemas que interactúan entre sí y no de eventos guionizados, y contar la sátira con escritura afilada
+                y detalles en el entorno.
+              </p>
+              <div class="about-meta">
+                <span><i class="fas fa-gamepad green-icon"></i> Godot · GDScript</span>
+                <span><i class="fas fa-map-marker-alt green-icon"></i> Valencia, España</span>
+              </div>
+            </div>
+            <div class="proj-links" style="margin-top:1.2rem;">
+              <a href="https://redtapestudio.dev" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> redtapestudio.dev</a>
+              <a href="https://www.instagram.com/studioredtape" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a>
+              <a href="https://x.com/redtapesudio" target="_blank" rel="noopener"><i class="fab fa-twitter"></i> X</a>
+              <a href="https://www.linkedin.com/company/146707776" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== JUEGO ===== -->
+    <section id="sale-a-devolver" class="section">
+      <div class="container">
+        <div class="window fade-in" id="winG1">
+          <div class="win-bar" id="dragG1">
+            <div class="win-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+            <span class="win-title-text">sale_a_devolver/</span>
+            <span class="proj-featured">beta</span>
+          </div>
+          <div class="win-body padded">
+            <h2 class="sec-title"><span class="green">#</span> Sale a Devolver</h2>
+            <div class="about-text">
+              <p><span class="green">“Cumple la ley… o no.”</span> Un simulador de oficina satírico donde la verdadera pesadilla es una inspección de Hacienda.</p>
+              <p>
+                Tienes 31 años y, por una cadena de favores, entras a trabajar en <span class="blue-text">Gestoría Pelayo &amp; Asociados</span>.
+                Tramitas declaraciones, eliges entre seguir el reglamento o cometer fraude, sacas comida de la máquina
+                y procuras que el inspector no sospeche. Turnos de 08:00 a 20:00 y resumen del día.
+              </p>
+            </div>
+            <div class="tag-row" style="margin-top:1rem;">
+              <span class="tag">Godot</span><span class="tag">GDScript</span><span class="tag">3D primera persona</span>
+              <span class="tag">Simulación</span><span class="tag">Sátira</span><span class="tag">PC (Windows)</span><span class="tag">ES / EN</span>
+            </div>
+            <div class="game-cta">
+              <a href="https://red-tape-studio.itch.io/sale-a-devolver-demo" target="_blank" rel="noopener" class="btn btn-green"><i class="fas fa-play"></i> Probar la demo (itch.io)</a>
+              <!-- TODO (Santi): cambiar por el enlace directo de Steam cuando lo tengas -->
+              <a href="https://store.steampowered.com/search/?term=Sale+a+Devolver" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fab fa-steam"></i> Buscar en Steam</a>
+              <a href="https://redtapestudio.dev/sale-a-devolver/" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fas fa-external-link-alt"></i> Web del juego</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="shots-label mono">capturas · material en desarrollo</p>
+        <div class="shots">
+          <img src="https://redtapestudio.dev/sale-a-devolver/img/despacho.webp" alt="El despacho de la gestoría en Sale a Devolver" loading="lazy" onerror="this.remove()">
+          <img src="https://redtapestudio.dev/sale-a-devolver/img/libreta.webp" alt="La Libreta B con trabajos sin declarar" loading="lazy" onerror="this.remove()">
+          <img src="https://redtapestudio.dev/sale-a-devolver/img/inspector.webp" alt="El inspector Garrido" loading="lazy" onerror="this.remove()">
+          <img src="https://redtapestudio.dev/sale-a-devolver/img/menu.webp" alt="Menú principal de Sale a Devolver" loading="lazy" onerror="this.remove()">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SISTEMAS ===== -->
+    <section id="sistemas" class="section">
+      <div class="container">
+        <div class="window fade-in" id="winG2">
+          <div class="win-bar" id="dragG2">
+            <div class="win-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+            <span class="win-title-text">sistemas.md</span>
+          </div>
+          <div class="win-body padded">
+            <h2 class="sec-title"><span class="green">#</span> Sistemas del juego</h2>
+            <ul class="commit-desc">
+              <li><strong>RentaWeb:</strong> copias dossieres de clientes a formularios de impuestos, con normativa que cambia cada día</li>
+              <li><strong>HaciendAI:</strong> un asistente de IA que “nunca se equivoca”, pero alucina campos</li>
+              <li><strong>Libreta B:</strong> trabajos por la izquierda para clientes, fondos y políticos, con dinero sin declarar</li>
+              <li><strong>Supervivencia:</strong> hambre, energía y estrés</li>
+              <li><strong>La oficina:</strong> llamadas, visitas e interrupciones, incluida una impresora atascada</li>
+              <li><strong>Inspección:</strong> el fraude y los errores suben la sospecha, y el inspector acaba en tu despacho</li>
+              <li><strong>La tienda:</strong> mejoras de GestorShop, como la cafetera o el ventilador</li>
+              <li><strong>Facciones:</strong> Los del Puerto, Buitre Capital, Concejal Ruiz e Inspector Garrido, cada una con rangos y ventajas</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EQUIPO ===== -->
+    <section id="equipo" class="section">
+      <div class="container">
+        <div class="window fade-in" id="winG3">
+          <div class="win-bar" id="dragG3">
+            <div class="win-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+            <span class="win-title-text">equipo.json</span>
+          </div>
+          <div class="win-body padded">
+            <h2 class="sec-title"><span class="green">#</span> Equipo</h2>
+            <div class="team-grid">
+              <div class="team-card">
+                <h3>Santiago Fuentes</h3>
+                <p class="blue-text">Cofundador y desarrollador</p>
+                <div class="proj-links">
+                  <a href="https://github.com/San1190" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                  <a href="https://www.linkedin.com/in/santiago-fuentes-albuixech-375b66267/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                </div>
+              </div>
+              <div class="team-card">
+                <h3>Andres Sancenon</h3>
+                <p class="blue-text">Cofundador y desarrollador</p>
+                <div class="proj-links">
+                  <a href="https://github.com/Andressance" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                  <a href="https://www.linkedin.com/in/andressance" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                </div>
+              </div>
+            </div>
+            <p class="game-note mono">Prensa y contacto: <a href="mailto:contact@redtapestudio.dev?subject=Sale%20a%20Devolver">contact@redtapestudio.dev</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Hecho con demasiado café por <span class="green">Santiago Fuentes Albuixech</span> · Valencia 2026 · <a href="index.html" style="color:var(--green)">volver al portfolio</a></p>
+  </footer>
+
+  <div id="matrixOverlay" class="matrix-overlay hidden">
+    <canvas id="matrixCanvas"></canvas>
+    <button id="closeMatrix" class="close-matrix">✕ salir</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

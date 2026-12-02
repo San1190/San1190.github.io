@@ -97,7 +97,7 @@ if (termInput) {
         const args = parts.slice(1);
 
         if (cmd === 'help') {
-          output = 'Comandos: help, whoami, neofetch, clear, date, sudo, ls, cd, cat, github, curl, theme, coffee, hack, matrix, megu, party, juegos, debug<br><span style="color:var(--dim)">Y alguno más escondido... prueba cosas peligrosas.</span>';
+          output = 'Comandos: help, whoami, neofetch, clear, date, sudo, ls, cd, cat, github, curl, theme, coffee, hack, matrix, megu, party, juegos, debug, fortune, cowsay, git log, ping<br><span style="color:var(--dim)">Y alguno más escondido... prueba cosas peligrosas.</span>';
         } else if (cmd === 'whoami') {
           output = 'invitado (no tienes suficientes permisos)';
         } else if (cmd === 'neofetch') {
@@ -127,7 +127,27 @@ if (termInput) {
           toggleDebug();
           output = 'modo debug: ' + (document.body.classList.contains('debug') ? 'ON' : 'OFF');
         } else if (cmd === 'juegos' || cmd === 'hobby') {
-          output = 'Hobby: Red Tape Studios (con Andrés) → Sale a Devolver, beta.<br><a href="https://redtapestudio.dev" target="_blank" rel="noopener" style="color:var(--cyan)">redtapestudio.dev</a>';
+          output = 'Hobby: Red Tape Studios (con Andrés) → Sale a Devolver, beta.<br><a href="juegos.html" style="color:var(--cyan)">juegos.html</a> · <a href="https://red-tape-studio.itch.io/sale-a-devolver-demo" target="_blank" rel="noopener" style="color:var(--cyan)">demo en itch.io</a>';
+        } else if (cmd === 'vim' || cmd === 'nano' || cmd === 'emacs') {
+          output = cmd + ': no puedes salir. (Es broma: pulsa Esc y escribe :q! ... o no.)';
+        } else if (cmd === 'exit' || cmd === 'logout') {
+          output = 'logout: no hay escapatoria. Cierra la pestaña como una persona normal.';
+        } else if (cmd === 'fortune') {
+          const f = [
+            'Funciona en mi máquina.',
+            'Un bug es solo una feature sin documentar.',
+            'Antes de optimizar, mide. Antes de culpar al compilador, revisa tu código.',
+            'Los tests no prueban que no hay bugs; prueban que estos no son los que buscabas.',
+            'Hoy no se despliega en viernes.',
+          ];
+          output = f[Math.floor(Math.random() * f.length)];
+        } else if (cmd === 'cowsay') {
+          const msg = args.join(' ') || 'muu... digo, miau';
+          output = '<pre style="margin:0;font:inherit"> ' + '_'.repeat(msg.length + 2) + '\n< ' + msg.replace(/</g, '&lt;') + ' >\n ' + '-'.repeat(msg.length + 2) + '\n  \\  /\\_/\\\n   \\( o.o )\n     > ^ <</pre>';
+        } else if (cmd === 'git') {
+          output = args[0] === 'log' ? 'a3f92c1 (HEAD -> main) Santiago: entra en Visual Limes<br>c7d41f0 Santiago: funda Red Tape Studios con Andrés<br>d1e04ab Santiago: se gradúa en la UPV' : 'git: prueba "git log"';
+        } else if (cmd === 'ping') {
+          output = 'PING ' + (args[0] || 'localhost') + ': 64 bytes, tiempo=0.042 ms<br>(el cable de Valencia funciona perfectamente)';
         } else if (cmd === 'hack') {
           output = '<span id="hackBar">[..........] 0%</span>';
           runHack();
@@ -496,3 +516,47 @@ function kernelPanic() {
 // Mensaje para quien abre la consola
 console.log('%c¿Mirando el código? Me gusta.', 'color:#00ff00;font-family:monospace;font-size:16px');
 console.log('%cSi buscas ingeniero junior (Java/Spring) o quieres hablar de juegos: hablamos. Pista: prueba "rm -rf /" en la terminal 😈', 'color:#87CEEB;font-family:monospace');
+
+// ===== MÁS EXTRAS =====
+// Escribe "yui" en cualquier sitio: el perrito cruza la pantalla
+let typedBuf = '';
+document.addEventListener('keydown', (e) => {
+  if (/^(input|textarea)$/i.test(e.target.tagName) || e.key.length !== 1) return;
+  typedBuf = (typedBuf + e.key.toLowerCase()).slice(-3);
+  if (typedBuf === 'yui') { typedBuf = ''; yuiRun(); }
+});
+function yuiRun() {
+  const d = document.createElement('div');
+  d.textContent = '🐕';
+  d.className = 'yui-run';
+  document.body.appendChild(d);
+  toast('¡Yui! 🐕');
+  setTimeout(() => d.remove(), 4200);
+}
+
+// Doble clic en el nombre
+document.querySelector('.glitch')?.addEventListener('dblclick', () => toast('Sí, ese es mi nombre. No hace falta gritarlo.'));
+
+// Inactividad y final de página
+let idleT;
+function resetIdle() { clearTimeout(idleT); idleT = setTimeout(() => toast('¿Sigues ahí? Prueba "help" en la terminal 👀'), 60000); }
+['mousemove', 'keydown', 'scroll', 'click'].forEach((ev) => addEventListener(ev, resetIdle, { passive: true }));
+resetIdle();
+
+let bottomShown = false;
+addEventListener('scroll', () => {
+  if (!bottomShown && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
+    bottomShown = true;
+    toast('Has llegado al final. Gracias por mirar 🙌');
+  }
+}, { passive: true });
+
+// Volver arriba
+const toTop = document.createElement('button');
+toTop.className = 'to-top';
+toTop.type = 'button';
+toTop.setAttribute('aria-label', 'Volver arriba');
+toTop.textContent = '↑';
+toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+document.body.appendChild(toTop);
+addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > 600), { passive: true });
